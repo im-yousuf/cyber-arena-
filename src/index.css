@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 50% 5%;
+    --foreground: 180 100% 95%;
+
+    --card: 230 40% 8%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 230 40% 8%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 230 50% 5%;
+
+    --secondary: 150 100% 50%;
+    --secondary-foreground: 230 50% 5%;
+
+    --muted: 230 30% 15%;
+    --muted-foreground: 220 20% 55%;
+
+    --accent: 270 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 30% 18%;
+    --input: 230 30% 15%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    --neon-cyan: 185 100% 50%;
+    --neon-green: 150 100% 50%;
+    --neon-purple: 270 80% 60%;
+    --neon-red: 0 80% 55%;
+    --neon-orange: 30 100% 55%;
+
+    --sidebar-background: 230 40% 6%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 230 50% 5%;
+    --sidebar-accent: 230 30% 12%;
+    --sidebar-accent-foreground: 180 100% 95%;
+    --sidebar-border: 230 30% 18%;
+    --sidebar-ring: 185 100% 50%;
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .cyber-glow {
+    box-shadow: 0 0 15px hsl(var(--neon-cyan) / 0.3),
+                0 0 30px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .cyber-glow-green {
+    box-shadow: 0 0 15px hsl(var(--neon-green) / 0.3),
+                0 0 30px hsl(var(--neon-green) / 0.1);
+  }
+
+  .cyber-glow-text {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5),
+                 0 0 20px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .cyber-border {
+    @apply border border-border;
+    box-shadow: inset 0 0 20px hsl(var(--neon-cyan) / 0.05);
+  }
+
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-md border border-border rounded-lg;
+  }
+
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent,
+      hsl(var(--neon-cyan)),
+      transparent
+    );
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--neon-cyan) / 0.03) 50%,
+      transparent 100%
+    );
+    animation: scan 4s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes matrix-rain {
+  0% { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
